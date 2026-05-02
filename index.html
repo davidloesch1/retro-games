@@ -135,12 +135,126 @@
       touch-action: none;
     }
 
-    .viewport canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      image-rendering: pixelated;
-      image-rendering: crisp-edges;
+    .layer-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .rally-bg {
+      background:
+        linear-gradient(180deg, #0a1020 0%, #050508 100%),
+        repeating-linear-gradient(
+          90deg,
+          transparent 0,
+          transparent 21px,
+          rgba(5, 217, 232, 0.14) 21px,
+          rgba(5, 217, 232, 0.14) 22px
+        );
+    }
+
+    .catch-bg {
+      background:
+        linear-gradient(180deg, #180818 0%, #060508 100%),
+        repeating-linear-gradient(
+          0deg,
+          transparent 0,
+          transparent 18px,
+          rgba(255, 42, 109, 0.09) 18px,
+          rgba(255, 42, 109, 0.09) 28px
+        );
+    }
+
+    .pop-bg {
+      background: linear-gradient(135deg, #041008 0%, #050510 55%, #08051a 100%);
+    }
+
+    .entity-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .rally-paddle {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 12px;
+      background: var(--cyan);
+      border-radius: 2px;
+      box-shadow: 0 0 14px rgba(5, 217, 232, 0.85);
+      will-change: transform;
+    }
+
+    .rally-ball {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 16px rgba(255, 42, 109, 0.9);
+      will-change: transform;
+    }
+
+    .catch-basket {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 14px;
+      background: var(--pink);
+      border-radius: 2px;
+      box-shadow: 0 0 14px rgba(255, 42, 109, 0.85);
+      will-change: transform;
+      z-index: 2;
+    }
+
+    .drop {
+      position: absolute;
+      left: 0;
+      top: 0;
+      will-change: transform;
+    }
+
+    .drop.good {
+      width: 22px;
+      height: 20px;
+      background: #ffc107;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      filter: drop-shadow(0 0 8px rgba(255, 193, 7, 0.85));
+    }
+
+    .drop.bad {
+      width: 28px;
+      height: 28px;
+      background: #889;
+      border-radius: 2px;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
+    }
+
+    .drop.bad::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 10px;
+      height: 8px;
+      transform: translate(-50%, -50%);
+      background: #222;
+      border-radius: 1px;
+    }
+
+    .orb {
+      position: absolute;
+      left: 0;
+      top: 0;
+      border-radius: 50%;
+      box-sizing: border-box;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      will-change: transform, width, height, opacity, box-shadow;
+      pointer-events: none;
     }
 
     .hud {
@@ -205,6 +319,28 @@
       color: var(--lime);
     }
   </style>
+  <script>
+    window['_fs_host'] = 'fullstory.com';
+    window['_fs_script'] = 'edge.fullstory.com/s/fs.js';
+    window['_fs_org'] = 'o-1A7J9C-na1';
+    window['_fs_namespace'] = 'FS';
+    !function(m,n,e,t,l,o,g,y){var s,f,a=function(h){
+    return!(h in m)||(m.console&&m.console.log&&m.console.log('FullStory namespace conflict. Please set window["_fs_namespace"].'),!1)}(e)
+    ;function p(b){var h,d=[];function j(){h&&(d.forEach((function(b){var d;try{d=b[h[0]]&&b[h[0]](h[1])}catch(h){return void(b[3]&&b[3](h))}
+    d&&d.then?d.then(b[2],b[3]):b[2]&&b[2](d)})),d.length=0)}function r(b){return function(d){h||(h=[b,d],j())}}return b(r(0),r(1)),{
+    then:function(b,h){return p((function(r,i){d.push([b,h,r,i]),j()}))}}}a&&(g=m[e]=function(){var b=function(b,d,j,r){function i(i,c){
+    h(b,d,j,i,c,r)}r=r||2;var c,u=/Async$/;return u.test(b)?(b=b.replace(u,""),"function"==typeof Promise?new Promise(i):p(i)):h(b,d,j,c,c,r)}
+    ;function h(h,d,j,r,i,c){return b._api?b._api(h,d,j,r,i,c):(b.q&&b.q.push([h,d,j,r,i,c]),null)}return b.q=[],b}(),y=function(b){function h(h){
+    "function"==typeof h[4]&&h[4](new Error(b))}var d=g.q;if(d){for(var j=0;j<d.length;j++)h(d[j]);d.length=0,d.push=h}},function(){
+    (o=n.createElement(t)).async=!0,o.crossOrigin="anonymous",o.src="https://"+l,o.onerror=function(){y("Error loading "+l)}
+    ;var b=n.getElementsByTagName(t)[0];b&&b.parentNode?b.parentNode.insertBefore(o,b):n.head.appendChild(o)}(),function(){function b(){}
+    function h(b,h,d){g(b,h,d,1)}function d(b,d,j){h("setProperties",{type:b,properties:d},j)}function j(b,h){d("user",b,h)}function r(b,h,d){j({
+    uid:b},d),h&&j(h,d)}g.identify=r,g.setUserVars=j,g.identifyAccount=b,g.clearUserCookie=b,g.setVars=d,g.event=function(b,d,j){h("trackEvent",{
+    name:b,properties:d},j)},g.anonymize=function(){r(!1)},g.shutdown=function(){h("shutdown")},g.restart=function(){h("restart")},
+    g.log=function(b,d){h("log",{level:b,msg:d})},g.consent=function(b){h("setIdentity",{consent:!arguments.length||b})}}(),s="fetch",
+    f="XMLHttpRequest",g._w={},g._w[f]=m[f],g._w[s]=m[s],m[s]&&(m[s]=function(){return g._w[s].apply(this,arguments)}),g._v="2.0.0")
+    }(window,document,window._fs_namespace,"script",window._fs_script);
+    </script>
 </head>
 <body class="crt">
   <header>
@@ -215,8 +351,12 @@
   <main class="grid">
     <section class="card" id="card-rally">
       <h2>NEON RALLY</h2>
-      <div class="viewport">
-        <canvas id="cv-rally" aria-label="Neon Rally game"></canvas>
+      <div class="viewport" id="vp-rally" aria-label="Neon Rally game">
+        <div class="layer-bg rally-bg"></div>
+        <div class="entity-layer">
+          <div class="rally-paddle" id="rally-paddle"></div>
+          <div class="rally-ball" id="rally-ball"></div>
+        </div>
       </div>
       <div class="hud">
         <span class="score" id="score-rally">SCORE 0</span>
@@ -226,8 +366,10 @@
 
     <section class="card" id="card-catch">
       <h2>PIXEL RAIN</h2>
-      <div class="viewport">
-        <canvas id="cv-catch" aria-label="Pixel Rain game"></canvas>
+      <div class="viewport" id="vp-catch" aria-label="Pixel Rain game">
+        <div class="layer-bg catch-bg"></div>
+        <div class="entity-layer" id="catch-entities"></div>
+        <div class="catch-basket" id="catch-basket"></div>
       </div>
       <div class="hud">
         <span class="score" id="score-catch">SCORE 0</span>
@@ -237,8 +379,9 @@
 
     <section class="card" id="card-pop">
       <h2>ORB POP</h2>
-      <div class="viewport">
-        <canvas id="cv-pop" aria-label="Orb Pop game"></canvas>
+      <div class="viewport" id="vp-pop" aria-label="Orb Pop game">
+        <div class="layer-bg pop-bg"></div>
+        <div class="entity-layer" id="pop-entities"></div>
       </div>
       <div class="hud">
         <span class="score" id="score-pop">SCORE 0</span>
@@ -251,20 +394,12 @@
     (function () {
       const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-      function fitCanvas(canvas) {
-        const parent = canvas.parentElement;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = parent.clientWidth;
-        const h = parent.clientHeight;
-        canvas.width = Math.max(1, Math.floor(w * dpr));
-        canvas.height = Math.max(1, Math.floor(h * dpr));
-        const ctx = canvas.getContext("2d");
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        return { ctx, w, h, dpr };
+      function measureVp(vp) {
+        return { w: vp.clientWidth, h: vp.clientHeight };
       }
 
-      function pointerInCanvas(canvas, clientX, clientY) {
-        const r = canvas.getBoundingClientRect();
+      function pointerInVp(vp, clientX, clientY) {
+        const r = vp.getBoundingClientRect();
         return {
           x: clientX - r.left,
           y: clientY - r.top,
@@ -272,47 +407,49 @@
         };
       }
 
-      function attachPointer(canvas, onMove) {
+      function attachPointer(vp, onMove) {
         let dragId = null;
 
         function handleMove(e) {
           if (dragId != null && e.pointerId !== dragId) return;
-          const pos = pointerInCanvas(canvas, e.clientX, e.clientY);
-          const captured = canvas.hasPointerCapture(e.pointerId);
+          const pos = pointerInVp(vp, e.clientX, e.clientY);
+          const captured = vp.hasPointerCapture(e.pointerId);
           if (!captured && e.buttons === 0 && !pos.inside) return;
           e.preventDefault();
           onMove(e);
         }
 
-        canvas.addEventListener(
+        vp.addEventListener(
           "pointerdown",
           (e) => {
             e.preventDefault();
             dragId = e.pointerId;
-            canvas.setPointerCapture(e.pointerId);
+            vp.setPointerCapture(e.pointerId);
             onMove(e);
           },
           { passive: false }
         );
-        canvas.addEventListener("pointermove", handleMove, { passive: false });
+        vp.addEventListener("pointermove", handleMove, { passive: false });
 
         function release(e) {
           if (e.pointerId !== dragId) return;
           dragId = null;
           try {
-            canvas.releasePointerCapture(e.pointerId);
+            vp.releasePointerCapture(e.pointerId);
           } catch (_) {}
         }
-        canvas.addEventListener("pointerup", release);
-        canvas.addEventListener("pointercancel", release);
+        vp.addEventListener("pointerup", release);
+        vp.addEventListener("pointercancel", release);
       }
 
       /* ——— Game 1: Neon Rally ——— */
-      const rallyCv = document.getElementById("cv-rally");
+      const rallyVp = document.getElementById("vp-rally");
+      const rallyPaddle = document.getElementById("rally-paddle");
+      const rallyBall = document.getElementById("rally-ball");
       const rallyScoreEl = document.getElementById("score-rally");
-      const rallyVp = rallyCv.parentElement;
 
-      let rCtx, rW, rH;
+      let rW = 0;
+      let rH = 0;
       let rPaddleX = 0;
       let rBall = { x: 0, y: 0, vx: 140, vy: -180 };
       let rScore = 0;
@@ -353,7 +490,7 @@
         requestAnimationFrame(rallyTick);
         const dt = rLast ? Math.min(0.05, (ts - rLast) / 1000) : 0;
         rLast = ts;
-        if (!rCtx || !rRunning) return;
+        if (rW < 8 || rH < 8 || !rRunning) return;
 
         const padW = Math.min(100, rW * 0.28);
         const padH = 12;
@@ -401,47 +538,23 @@
         }
 
         const px = clamp(rPaddleX, padW / 2 + 4, rW - padW / 2 - 4);
-        const g = rCtx.createLinearGradient(0, 0, 0, rH);
-        g.addColorStop(0, "#0a1020");
-        g.addColorStop(1, "#050508");
-        rCtx.fillStyle = g;
-        rCtx.fillRect(0, 0, rW, rH);
-
-        rCtx.strokeStyle = "rgba(5,217,232,0.25)";
-        rCtx.lineWidth = 1;
-        for (let i = 0; i < rW; i += 22) {
-          rCtx.beginPath();
-          rCtx.moveTo(i, 0);
-          rCtx.lineTo(i, rH);
-          rCtx.stroke();
-        }
-
-        rCtx.fillStyle = "#05d9e8";
-        rCtx.shadowColor = "#05d9e8";
-        rCtx.shadowBlur = 12;
-        rCtx.fillRect(px - padW / 2, padY - padH / 2, padW, padH);
-        rCtx.shadowBlur = 0;
-
-        rCtx.fillStyle = "#ff2a6d";
-        rCtx.shadowColor = "#ff2a6d";
-        rCtx.shadowBlur = 14;
-        rCtx.beginPath();
-        rCtx.arc(rBall.x, rBall.y, radius, 0, Math.PI * 2);
-        rCtx.fill();
-        rCtx.shadowBlur = 0;
+        rallyPaddle.style.width = padW + "px";
+        rallyPaddle.style.transform =
+          "translate(" + px + "px, " + padY + "px) translate(-50%, -50%)";
+        rallyBall.style.transform =
+          "translate(" + rBall.x + "px, " + rBall.y + "px) translate(-50%, -50%)";
       }
 
       function rallyResize() {
-        const f = fitCanvas(rallyCv);
-        rCtx = f.ctx;
-        rW = f.w;
-        rH = f.h;
-        rPaddleX = clamp(rPaddleX, 40, rW - 40);
+        const m = measureVp(rallyVp);
+        rW = m.w;
+        rH = m.h;
+        rPaddleX = clamp(rPaddleX, 40, Math.max(40, rW - 40));
       }
 
-      attachPointer(rallyCv, (e) => {
+      attachPointer(rallyVp, (e) => {
         e.preventDefault();
-        const p = pointerInCanvas(rallyCv, e.clientX, e.clientY);
+        const p = pointerInVp(rallyVp, e.clientX, e.clientY);
         rPaddleX = clamp(p.x, 0, rW);
       });
 
@@ -451,11 +564,13 @@
       requestAnimationFrame(rallyTick);
 
       /* ——— Game 2: Pixel Rain ——— */
-      const catchCv = document.getElementById("cv-catch");
+      const catchVp = document.getElementById("vp-catch");
+      const catchEntities = document.getElementById("catch-entities");
+      const catchBasket = document.getElementById("catch-basket");
       const catchScoreEl = document.getElementById("score-catch");
-      const catchVp = catchCv.parentElement;
 
-      let cCtx, cW, cH;
+      let cW = 0;
+      let cH = 0;
       let cBasket = 0;
       let cScore = 0;
       let cSpawn = 0;
@@ -470,6 +585,7 @@
         cItems = [];
         cSpawn = 0;
         cRunning = true;
+        catchEntities.textContent = "";
         catchScoreEl.textContent = "SCORE 0";
         catchVp.querySelector(".overlay")?.remove();
       }
@@ -490,22 +606,27 @@
         requestAnimationFrame(catchTick);
         const dt = cLast ? Math.min(0.05, (ts - cLast) / 1000) : 0;
         cLast = ts;
-        if (!cCtx || !cRunning) return;
+        if (cW < 8 || cH < 8 || !cRunning) return;
 
         const bw = Math.min(96, cW * 0.32);
         const bh = 14;
+        const basketCy = cH - 26 + bh / 2;
 
         if (dt > 0) {
           cSpawn += dt;
           if (cSpawn > 0.55 - Math.min(0.25, cScore / 4000)) {
             cSpawn = 0;
             const bad = Math.random() < 0.22;
+            const el = document.createElement("div");
+            el.className = "drop " + (bad ? "bad" : "good");
+            catchEntities.appendChild(el);
             cItems.push({
               x: 24 + Math.random() * (cW - 48),
               y: -16,
               vy: 90 + Math.random() * 110 + Math.min(80, cScore / 25),
               bad,
               s: bad ? 14 : 11,
+              el,
             });
           }
 
@@ -521,6 +642,7 @@
               if (!it.bad) {
                 cCombo = 0;
               }
+              it.el.remove();
               cItems.splice(i, 1);
               continue;
             }
@@ -535,60 +657,41 @@
               cCombo += 1;
               cScore += 15 + Math.min(50, cCombo * 3);
               catchScoreEl.textContent = "SCORE " + cScore;
+              it.el.remove();
               cItems.splice(i, 1);
             }
           }
         }
 
         const bx = clamp(cBasket, bw / 2 + 6, cW - bw / 2 - 6);
-        const g = cCtx.createLinearGradient(0, 0, 0, cH);
-        g.addColorStop(0, "#180818");
-        g.addColorStop(1, "#060508");
-        cCtx.fillStyle = g;
-        cCtx.fillRect(0, 0, cW, cH);
-
-        cCtx.fillStyle = "rgba(255,42,109,0.08)";
-        for (let y = 0; y < cH; y += 28) {
-          cCtx.fillRect(0, y, cW, 10);
-        }
-
         for (const it of cItems) {
-          cCtx.fillStyle = it.bad ? "#889" : "#ffc107";
-          cCtx.shadowColor = it.bad ? "#fff" : "#ffc107";
-          cCtx.shadowBlur = it.bad ? 6 : 10;
-          if (it.bad) {
-            cCtx.fillRect(it.x - it.s, it.y - it.s, it.s * 2, it.s * 2);
-            cCtx.fillStyle = "#222";
-            cCtx.fillRect(it.x - 4, it.y - 2, 8, 6);
-          } else {
-            cCtx.beginPath();
-            cCtx.moveTo(it.x, it.y - it.s);
-            cCtx.lineTo(it.x + it.s, it.y + it.s * 0.6);
-            cCtx.lineTo(it.x - it.s, it.y + it.s * 0.6);
-            cCtx.closePath();
-            cCtx.fill();
-          }
-          cCtx.shadowBlur = 0;
+          const base = it.bad ? 14 : 11;
+          const sc = it.s / base;
+          it.el.style.transform =
+            "translate(" +
+            it.x +
+            "px, " +
+            it.y +
+            "px) translate(-50%, -50%) scale(" +
+            sc +
+            ")";
         }
 
-        cCtx.fillStyle = "#ff2a6d";
-        cCtx.shadowColor = "#ff2a6d";
-        cCtx.shadowBlur = 12;
-        cCtx.fillRect(bx - bw / 2, cH - 26, bw, bh);
-        cCtx.shadowBlur = 0;
+        catchBasket.style.width = bw + "px";
+        catchBasket.style.transform =
+          "translate(" + bx + "px, " + basketCy + "px) translate(-50%, -50%)";
       }
 
       function catchResize() {
-        const f = fitCanvas(catchCv);
-        cCtx = f.ctx;
-        cW = f.w;
-        cH = f.h;
-        cBasket = clamp(cBasket, 40, cW - 40);
+        const m = measureVp(catchVp);
+        cW = m.w;
+        cH = m.h;
+        cBasket = clamp(cBasket, 40, Math.max(40, cW - 40));
       }
 
-      attachPointer(catchCv, (e) => {
+      attachPointer(catchVp, (e) => {
         e.preventDefault();
-        const p = pointerInCanvas(catchCv, e.clientX, e.clientY);
+        const p = pointerInVp(catchVp, e.clientX, e.clientY);
         cBasket = clamp(p.x, 0, cW);
       });
 
@@ -598,11 +701,12 @@
       requestAnimationFrame(catchTick);
 
       /* ——— Game 3: Orb Pop ——— */
-      const popCv = document.getElementById("cv-pop");
+      const popVp = document.getElementById("vp-pop");
+      const popEntities = document.getElementById("pop-entities");
       const popScoreEl = document.getElementById("score-pop");
-      const popVp = popCv.parentElement;
 
-      let pCtx, pW, pH;
+      let pW = 0;
+      let pH = 0;
       let pOrbs = [];
       let pScore = 0;
       let pSpawn = 0;
@@ -614,6 +718,7 @@
         pOrbs = [];
         pSpawn = 0;
         pRunning = true;
+        popEntities.textContent = "";
         popScoreEl.textContent = "SCORE 0";
         popVp.querySelector(".overlay")?.remove();
       }
@@ -622,7 +727,7 @@
         requestAnimationFrame(popTick);
         const dt = pLast ? Math.min(0.05, (ts - pLast) / 1000) : 0;
         pLast = ts;
-        if (!pCtx || !pRunning) return;
+        if (pW < 8 || pH < 8 || !pRunning) return;
 
         if (dt > 0) {
           pSpawn += dt;
@@ -630,13 +735,18 @@
           if (pSpawn > rate) {
             pSpawn = 0;
             const r = 18 + Math.random() * 16;
+            const hue = Math.random() > 0.5 ? 110 : 280;
+            const el = document.createElement("div");
+            el.className = "orb";
+            popEntities.appendChild(el);
             pOrbs.push({
               x: r + Math.random() * (pW - 2 * r),
               y: r + Math.random() * (pH - 2 * r - 40),
               r,
               t: 0,
               life: 1.1 + Math.random() * 0.5,
-              hue: Math.random() > 0.5 ? 110 : 280,
+              hue,
+              el,
             });
           }
 
@@ -644,36 +754,33 @@
             const o = pOrbs[i];
             o.t += dt;
             if (o.t >= o.life) {
+              o.el.remove();
               pOrbs.splice(i, 1);
             }
           }
         }
 
-        const g = pCtx.createLinearGradient(0, 0, pW, pH);
-        g.addColorStop(0, "#041008");
-        g.addColorStop(1, "#050510");
-        pCtx.fillStyle = g;
-        pCtx.fillRect(0, 0, pW, pH);
-
         for (const o of pOrbs) {
           const k = 1 - o.t / o.life;
           const rr = o.r * (0.35 + 0.65 * k);
-          pCtx.fillStyle = "hsla(" + o.hue + ",90%,55%," + (0.25 + 0.55 * k) + ")";
-          pCtx.shadowColor = "hsl(" + o.hue + ",90%,55%)";
-          pCtx.shadowBlur = 16 * k;
-          pCtx.beginPath();
-          pCtx.arc(o.x, o.y, rr, 0, Math.PI * 2);
-          pCtx.fill();
-          pCtx.shadowBlur = 0;
-          pCtx.strokeStyle = "rgba(255,255,255," + (0.15 + 0.35 * k) + ")";
-          pCtx.lineWidth = 2;
-          pCtx.stroke();
+          const d = rr * 2;
+          const glow = 16 * k;
+          o.el.style.width = d + "px";
+          o.el.style.height = d + "px";
+          o.el.style.transform =
+            "translate(" + o.x + "px, " + o.y + "px) translate(-50%, -50%)";
+          o.el.style.opacity = String(0.3 + 0.55 * k);
+          o.el.style.background =
+            "hsla(" + o.hue + ",90%,55%," + (0.28 + 0.45 * k) + ")";
+          o.el.style.borderColor = "rgba(255,255,255," + (0.15 + 0.35 * k) + ")";
+          o.el.style.boxShadow =
+            "0 0 " + glow + "px hsl(" + o.hue + ",90%,55%)";
         }
       }
 
       function popHit(clientX, clientY) {
         if (!pRunning) return;
-        const p = pointerInCanvas(popCv, clientX, clientY);
+        const p = pointerInVp(popVp, clientX, clientY);
         for (let i = pOrbs.length - 1; i >= 0; i--) {
           const o = pOrbs[i];
           const k = 1 - o.t / o.life;
@@ -684,6 +791,7 @@
             const bonus = Math.ceil(10 + 40 * k);
             pScore += bonus;
             popScoreEl.textContent = "SCORE " + pScore;
+            o.el.remove();
             pOrbs.splice(i, 1);
             return;
           }
@@ -691,13 +799,12 @@
       }
 
       function popResize() {
-        const f = fitCanvas(popCv);
-        pCtx = f.ctx;
-        pW = f.w;
-        pH = f.h;
+        const m = measureVp(popVp);
+        pW = m.w;
+        pH = m.h;
       }
 
-      popCv.addEventListener(
+      popVp.addEventListener(
         "pointerdown",
         (e) => {
           e.preventDefault();
