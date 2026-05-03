@@ -3,335 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Retro Arcade</title>
+  <title>Retro Arcade · Lobby</title>
   <script>
     window.NexusSnippet = {
       label: "MY_SITE",
       event_name: "nexus_kinetic_fingerprint",
       flushMs: 8000,
     };
-    // window.NEXUS_USER_KEY = "stable-visitor-id"; // optional
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #070710;
-      --panel: #12121f;
-      --pink: #ff2a6d;
-      --cyan: #05d9e8;
-      --lime: #39ff14;
-      --amber: #ffc107;
-      --text: #e8e6ff;
-      --shadow: rgba(5, 217, 232, 0.35);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      margin: 0;
-      min-height: 100%;
-      background: var(--bg);
-      color: var(--text);
-      font-family: "Press Start 2P", ui-monospace, monospace;
-    }
-
-    body {
-      padding: 1.25rem clamp(0.75rem, 3vw, 2rem) 2rem;
-      background-image:
-        radial-gradient(ellipse 120% 80% at 50% -20%, rgba(255, 42, 109, 0.12), transparent),
-        radial-gradient(ellipse 80% 50% at 100% 50%, rgba(5, 217, 232, 0.08), transparent);
-    }
-
-    .crt::before {
-      content: "";
-      pointer-events: none;
-      position: fixed;
-      inset: 0;
-      background: repeating-linear-gradient(
-        0deg,
-        rgba(0, 0, 0, 0.15),
-        rgba(0, 0, 0, 0.15) 1px,
-        transparent 1px,
-        transparent 3px
-      );
-      opacity: 0.35;
-      z-index: 9999;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 1.75rem;
-    }
-
-    header h1 {
-      font-size: clamp(0.85rem, 3.5vw, 1.35rem);
-      letter-spacing: 0.08em;
-      margin: 0 0 0.75rem;
-      color: var(--cyan);
-      text-shadow: 0 0 12px var(--shadow), 0 0 28px rgba(5, 217, 232, 0.25);
-    }
-
-    header p {
-      font-size: 0.45rem;
-      opacity: 0.75;
-      line-height: 1.8;
-      max-width: 36rem;
-      margin: 0 auto;
-    }
-
-    .grid {
-      display: grid;
-      gap: 1.25rem;
-      max-width: 1100px;
-      margin: 0 auto;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    }
-
-    .card {
-      background: linear-gradient(145deg, var(--panel), #0c0c18);
-      border: 3px solid var(--cyan);
-      border-radius: 4px;
-      padding: 0.85rem 0.85rem 1rem;
-      box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.06) inset,
-        0 12px 40px rgba(0, 0, 0, 0.45),
-        0 0 24px rgba(5, 217, 232, 0.15);
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    .card:nth-child(2) {
-      border-color: var(--pink);
-      box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.06) inset,
-        0 12px 40px rgba(0, 0, 0, 0.45),
-        0 0 24px rgba(255, 42, 109, 0.18);
-    }
-
-    .card:nth-child(3) {
-      border-color: var(--lime);
-      box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.06) inset,
-        0 12px 40px rgba(0, 0, 0, 0.45),
-        0 0 24px rgba(57, 255, 20, 0.12);
-    }
-
-    .card h2 {
-      font-size: 0.58rem;
-      margin: 0 0 0.65rem;
-      text-align: center;
-      letter-spacing: 0.06em;
-    }
-
-    .card:nth-child(1) h2 { color: var(--cyan); }
-    .card:nth-child(2) h2 { color: var(--pink); }
-    .card:nth-child(3) h2 { color: var(--lime); }
-
-    .viewport {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      background: #050508;
-      border: 2px solid rgba(255, 255, 255, 0.12);
-      border-radius: 2px;
-      overflow: hidden;
-      touch-action: none;
-    }
-
-    .layer-bg {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
-
-    .rally-bg {
-      background:
-        linear-gradient(180deg, #0a1020 0%, #050508 100%),
-        repeating-linear-gradient(
-          90deg,
-          transparent 0,
-          transparent 21px,
-          rgba(5, 217, 232, 0.14) 21px,
-          rgba(5, 217, 232, 0.14) 22px
-        );
-    }
-
-    .catch-bg {
-      background:
-        linear-gradient(180deg, #180818 0%, #060508 100%),
-        repeating-linear-gradient(
-          0deg,
-          transparent 0,
-          transparent 18px,
-          rgba(255, 42, 109, 0.09) 18px,
-          rgba(255, 42, 109, 0.09) 28px
-        );
-    }
-
-    .pop-bg {
-      background: linear-gradient(135deg, #041008 0%, #050510 55%, #08051a 100%);
-    }
-
-    .entity-layer {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .rally-paddle {
-      position: absolute;
-      left: 0;
-      top: 0;
-      height: 12px;
-      background: var(--cyan);
-      border-radius: 2px;
-      box-shadow: 0 0 14px rgba(5, 217, 232, 0.85);
-      will-change: transform;
-    }
-
-    .rally-ball {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--pink);
-      box-shadow: 0 0 16px rgba(255, 42, 109, 0.9);
-      will-change: transform;
-    }
-
-    .catch-basket {
-      position: absolute;
-      left: 0;
-      top: 0;
-      height: 14px;
-      background: var(--pink);
-      border-radius: 2px;
-      box-shadow: 0 0 14px rgba(255, 42, 109, 0.85);
-      will-change: transform;
-      z-index: 2;
-    }
-
-    .drop {
-      position: absolute;
-      left: 0;
-      top: 0;
-      will-change: transform;
-    }
-
-    .drop.good {
-      width: 22px;
-      height: 20px;
-      background: #ffc107;
-      clip-path: polygon(50% 0, 100% 100%, 0 100%);
-      filter: drop-shadow(0 0 8px rgba(255, 193, 7, 0.85));
-    }
-
-    .drop.bad {
-      width: 28px;
-      height: 28px;
-      background: #889;
-      border-radius: 2px;
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
-    }
-
-    .drop.bad::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 10px;
-      height: 8px;
-      transform: translate(-50%, -50%);
-      background: #222;
-      border-radius: 1px;
-    }
-
-    .orb {
-      position: absolute;
-      left: 0;
-      top: 0;
-      border-radius: 50%;
-      box-sizing: border-box;
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      will-change: transform, width, height, opacity, box-shadow;
-      pointer-events: none;
-    }
-
-    .hud {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 0.65rem;
-      font-size: 0.45rem;
-      gap: 0.5rem;
-    }
-
-    .score {
-      color: var(--amber);
-    }
-
-    .hint {
-      opacity: 0.65;
-      font-size: 0.38rem;
-      line-height: 1.5;
-      text-align: right;
-      flex: 1;
-    }
-
-    .overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
-      background: rgba(5, 5, 12, 0.82);
-      font-size: 0.45rem;
-      text-align: center;
-      padding: 1rem;
-      line-height: 1.7;
-      z-index: 2;
-    }
-
-    .overlay button {
-      font-family: inherit;
-      font-size: 0.42rem;
-      padding: 0.65rem 1rem;
-      border: 2px solid var(--cyan);
-      background: transparent;
-      color: var(--cyan);
-      cursor: pointer;
-      border-radius: 2px;
-    }
-
-    .overlay button:active {
-      transform: scale(0.97);
-    }
-
-    .card:nth-child(2) .overlay button {
-      border-color: var(--pink);
-      color: var(--pink);
-    }
-
-    .card:nth-child(3) .overlay button {
-      border-color: var(--lime);
-      color: var(--lime);
-    }
-  </style>
+  <link rel="stylesheet" href="css/arcade.css" />
   <script>
-    window['_fs_host'] = 'fullstory.com';
-    window['_fs_script'] = 'edge.fullstory.com/s/fs.js';
-    window['_fs_org'] = 'o-1A7J9C-na1';
-    window['_fs_namespace'] = 'FS';
+    window["_fs_host"] = "fullstory.com";
+    window["_fs_script"] = "edge.fullstory.com/s/fs.js";
+    window["_fs_org"] = "o-1A7J9C-na1";
+    window["_fs_namespace"] = "FS";
     !function(m,n,e,t,l,o,g,y){var s,f,a=function(h){
     return!(h in m)||(m.console&&m.console.log&&m.console.log('FullStory namespace conflict. Please set window["_fs_namespace"].'),!1)}(e)
     ;function p(b){var h,d=[];function j(){h&&(d.forEach((function(b){var d;try{d=b[h[0]]&&b[h[0]](h[1])}catch(h){return void(b[3]&&b[3](h))}
@@ -348,489 +36,84 @@
     g.log=function(b,d){h("log",{level:b,msg:d})},g.consent=function(b){h("setIdentity",{consent:!arguments.length||b})}}(),s="fetch",
     f="XMLHttpRequest",g._w={},g._w[f]=m[f],g._w[s]=m[s],m[s]&&(m[s]=function(){return g._w[s].apply(this,arguments)}),g._v="2.0.0")
     }(window,document,window._fs_namespace,"script",window._fs_script);
-    </script>
-    <script>
-      window.NEXUS_PUBLISHABLE_KEY = "nx_pub_LV9rmdB2E9r1h3M9x72zkhbYaAWfh1mP";
-      window.NEXUS_API_BASE = "https://gentle-amazement-staging.up.railway.app";
-    </script>
-    <script src="https://gentle-amazement-staging.up.railway.app/sdk/nexus-snippet.js" defer></script>
+  </script>
+  <script>
+    window.NEXUS_PUBLISHABLE_KEY = "nx_pub_LV9rmdB2E9r1h3M9x72zkhbYaAWfh1mP";
+    window.NEXUS_API_BASE = "https://gentle-amazement-staging.up.railway.app";
+  </script>
+  <script src="https://gentle-amazement-staging.up.railway.app/sdk/nexus-snippet.js" defer></script>
 </head>
 <body class="crt">
-  <header>
+  <header class="site-header">
     <h1>◆ RETRO ARCADE ◆</h1>
-    <p>Three quick hits. Desktop: mouse. Mobile: drag or tap. Nothing saved — pure reflex.</p>
+    <p class="home-intro">
+      Pick a cabinet. Every game runs on mouse or touch—no saves, pure 8-bit reflex. Insert coin on each machine.
+    </p>
   </header>
 
-  <main class="grid">
-    <section class="card" id="card-rally">
-      <h2>NEON RALLY</h2>
-      <div class="viewport" id="vp-rally" aria-label="Neon Rally game">
-        <div class="layer-bg rally-bg"></div>
-        <div class="entity-layer">
-          <div class="rally-paddle" id="rally-paddle"></div>
-          <div class="rally-ball" id="rally-ball"></div>
+  <main class="game-cards">
+    <a class="game-card-link" href="games/neon-rally.html">
+      <article class="game-card game-card--rally">
+        <div class="game-card-thumb">
+          <img src="images/rally-thumb.svg" width="320" height="200" alt="" />
         </div>
-      </div>
-      <div class="hud">
-        <span class="score" id="score-rally">SCORE 0</span>
-        <span class="hint">Move paddle · don’t drop the orb</span>
-      </div>
-    </section>
+        <div class="game-card-body">
+          <h2 class="game-card-title">NEON RALLY</h2>
+          <p class="game-card-desc">
+            Breakout DNA: slide a neon paddle, keep the pink orb in play. Three misses and the cabinet eats your quarter.
+          </p>
+          <div class="difficulty" role="img" aria-label="Difficulty 3 out of 5">
+            <span class="difficulty-label">DIFFICULTY</span>
+            <div class="diff-bars" aria-hidden="true">
+              <span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span></span><span></span>
+            </div>
+          </div>
+          <p class="game-card-cta">PLAY →</p>
+        </div>
+      </article>
+    </a>
 
-    <section class="card" id="card-catch">
-      <h2>PIXEL RAIN</h2>
-      <div class="viewport" id="vp-catch" aria-label="Pixel Rain game">
-        <div class="layer-bg catch-bg"></div>
-        <div class="entity-layer" id="catch-entities"></div>
-        <div class="catch-basket" id="catch-basket"></div>
-      </div>
-      <div class="hud">
-        <span class="score" id="score-catch">SCORE 0</span>
-        <span class="hint">Catch drops · avoid skulls</span>
-      </div>
-    </section>
+    <a class="game-card-link" href="games/pixel-rain.html">
+      <article class="game-card game-card--rain">
+        <div class="game-card-thumb">
+          <img src="images/pixel-rain-thumb.svg" width="320" height="200" alt="" />
+        </div>
+        <div class="game-card-body">
+          <h2 class="game-card-title">PIXEL RAIN</h2>
+          <p class="game-card-desc">
+            Catch golden pixels for combos. Grey skull blocks mean instant game over—the storm gets faster the longer you survive.
+          </p>
+          <div class="difficulty" role="img" aria-label="Difficulty 4 out of 5">
+            <span class="difficulty-label">DIFFICULTY</span>
+            <div class="diff-bars" aria-hidden="true">
+              <span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span></span>
+            </div>
+          </div>
+          <p class="game-card-cta">PLAY →</p>
+        </div>
+      </article>
+    </a>
 
-    <section class="card" id="card-pop">
-      <h2>ORB POP</h2>
-      <div class="viewport" id="vp-pop" aria-label="Orb Pop game">
-        <div class="layer-bg pop-bg"></div>
-        <div class="entity-layer" id="pop-entities"></div>
-      </div>
-      <div class="hud">
-        <span class="score" id="score-pop">SCORE 0</span>
-        <span class="hint">Tap orbs before they fade</span>
-      </div>
-    </section>
+    <a class="game-card-link" href="games/orb-pop.html">
+      <article class="game-card game-card--pop">
+        <div class="game-card-thumb">
+          <img src="images/orb-pop-thumb.svg" width="320" height="200" alt="" />
+        </div>
+        <div class="game-card-body">
+          <h2 class="game-card-title">ORB POP</h2>
+          <p class="game-card-desc">
+            Whack-a-mole meets synthwave: tap orbs before they shrink away. Smaller targets pay bigger—chains rush the spawner.
+          </p>
+          <div class="difficulty" role="img" aria-label="Difficulty 2 out of 5">
+            <span class="difficulty-label">DIFFICULTY</span>
+            <div class="diff-bars" aria-hidden="true">
+              <span class="is-on"></span><span class="is-on"></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <p class="game-card-cta">PLAY →</p>
+        </div>
+      </article>
+    </a>
   </main>
-
-  <script>
-    (function () {
-      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-
-      function measureVp(vp) {
-        return { w: vp.clientWidth, h: vp.clientHeight };
-      }
-
-      function pointerInVp(vp, clientX, clientY) {
-        const r = vp.getBoundingClientRect();
-        return {
-          x: clientX - r.left,
-          y: clientY - r.top,
-          inside: clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom,
-        };
-      }
-
-      function attachPointer(vp, onMove) {
-        let dragId = null;
-
-        function handleMove(e) {
-          if (dragId != null && e.pointerId !== dragId) return;
-          const pos = pointerInVp(vp, e.clientX, e.clientY);
-          const captured = vp.hasPointerCapture(e.pointerId);
-          if (!captured && e.buttons === 0 && !pos.inside) return;
-          e.preventDefault();
-          onMove(e);
-        }
-
-        vp.addEventListener(
-          "pointerdown",
-          (e) => {
-            e.preventDefault();
-            dragId = e.pointerId;
-            vp.setPointerCapture(e.pointerId);
-            onMove(e);
-          },
-          { passive: false }
-        );
-        vp.addEventListener("pointermove", handleMove, { passive: false });
-
-        function release(e) {
-          if (e.pointerId !== dragId) return;
-          dragId = null;
-          try {
-            vp.releasePointerCapture(e.pointerId);
-          } catch (_) {}
-        }
-        vp.addEventListener("pointerup", release);
-        vp.addEventListener("pointercancel", release);
-      }
-
-      /* ——— Game 1: Neon Rally ——— */
-      const rallyVp = document.getElementById("vp-rally");
-      const rallyPaddle = document.getElementById("rally-paddle");
-      const rallyBall = document.getElementById("rally-ball");
-      const rallyScoreEl = document.getElementById("score-rally");
-
-      let rW = 0;
-      let rH = 0;
-      let rPaddleX = 0;
-      let rBall = { x: 0, y: 0, vx: 140, vy: -180 };
-      let rScore = 0;
-      let rLives = 3;
-      let rRunning = false;
-      let rLast = 0;
-
-      function rallyReset(full) {
-        rRunning = true;
-        if (full) {
-          rScore = 0;
-          rLives = 3;
-        }
-        rPaddleX = rW / 2;
-        rBall = {
-          x: rW / 2,
-          y: rH * 0.55,
-          vx: (Math.random() > 0.5 ? 1 : -1) * (110 + Math.random() * 60),
-          vy: -150 - Math.random() * 40,
-        };
-        rallyScoreEl.textContent = "SCORE " + rScore + " · ♥" + rLives;
-        rallyVp.querySelector(".overlay")?.remove();
-      }
-
-      function rallyGameOver() {
-        rRunning = false;
-        const o = document.createElement("div");
-        o.className = "overlay";
-        o.innerHTML =
-          "<span>GAME OVER</span><span>SCORE " +
-          rScore +
-          '</span><button type="button">INSERT COIN</button>';
-        o.querySelector("button").addEventListener("click", () => rallyReset(true));
-        rallyVp.appendChild(o);
-      }
-
-      function rallyTick(ts) {
-        requestAnimationFrame(rallyTick);
-        const dt = rLast ? Math.min(0.05, (ts - rLast) / 1000) : 0;
-        rLast = ts;
-        if (rW < 8 || rH < 8 || !rRunning) return;
-
-        const padW = Math.min(100, rW * 0.28);
-        const padH = 12;
-        const padY = rH - 28;
-        const radius = 8;
-
-        if (dt > 0) {
-          rBall.x += rBall.vx * dt;
-          rBall.y += rBall.vy * dt;
-
-          if (rBall.x < radius) {
-            rBall.x = radius;
-            rBall.vx *= -1;
-          } else if (rBall.x > rW - radius) {
-            rBall.x = rW - radius;
-            rBall.vx *= -1;
-          }
-          if (rBall.y < radius) {
-            rBall.y = radius;
-            rBall.vy *= -1;
-          }
-
-          const pxStep = clamp(rPaddleX, padW / 2 + 4, rW - padW / 2 - 4);
-          if (
-            rBall.vy > 0 &&
-            rBall.y + radius >= padY - padH / 2 &&
-            rBall.y + radius <= padY + padH &&
-            Math.abs(rBall.x - pxStep) < padW / 2 + radius * 0.85
-          ) {
-            rBall.y = padY - padH / 2 - radius;
-            rBall.vy = -Math.abs(rBall.vy) - 8;
-            const hit = (rBall.x - pxStep) / (padW / 2);
-            rBall.vx += hit * 90;
-            rBall.vx = clamp(rBall.vx, -280, 280);
-            rScore += 10;
-            rallyScoreEl.textContent = "SCORE " + rScore + " · ♥" + rLives;
-          }
-
-          if (rBall.y > rH + 20) {
-            rLives -= 1;
-            rallyScoreEl.textContent = "SCORE " + rScore + " · ♥" + rLives;
-            if (rLives <= 0) rallyGameOver();
-            else rallyReset(false);
-          }
-        }
-
-        const px = clamp(rPaddleX, padW / 2 + 4, rW - padW / 2 - 4);
-        rallyPaddle.style.width = padW + "px";
-        rallyPaddle.style.transform =
-          "translate(" + px + "px, " + padY + "px) translate(-50%, -50%)";
-        rallyBall.style.transform =
-          "translate(" + rBall.x + "px, " + rBall.y + "px) translate(-50%, -50%)";
-      }
-
-      function rallyResize() {
-        const m = measureVp(rallyVp);
-        rW = m.w;
-        rH = m.h;
-        rPaddleX = clamp(rPaddleX, 40, Math.max(40, rW - 40));
-      }
-
-      attachPointer(rallyVp, (e) => {
-        e.preventDefault();
-        const p = pointerInVp(rallyVp, e.clientX, e.clientY);
-        rPaddleX = clamp(p.x, 0, rW);
-      });
-
-      window.addEventListener("resize", rallyResize);
-      rallyResize();
-      rallyReset(true);
-      requestAnimationFrame(rallyTick);
-
-      /* ——— Game 2: Pixel Rain ——— */
-      const catchVp = document.getElementById("vp-catch");
-      const catchEntities = document.getElementById("catch-entities");
-      const catchBasket = document.getElementById("catch-basket");
-      const catchScoreEl = document.getElementById("score-catch");
-
-      let cW = 0;
-      let cH = 0;
-      let cBasket = 0;
-      let cScore = 0;
-      let cSpawn = 0;
-      let cItems = [];
-      let cCombo = 0;
-      let cRunning = true;
-      let cLast = 0;
-
-      function catchReset() {
-        cScore = 0;
-        cCombo = 0;
-        cItems = [];
-        cSpawn = 0;
-        cRunning = true;
-        catchEntities.textContent = "";
-        catchScoreEl.textContent = "SCORE 0";
-        catchVp.querySelector(".overlay")?.remove();
-      }
-
-      function catchOver() {
-        cRunning = false;
-        const o = document.createElement("div");
-        o.className = "overlay";
-        o.innerHTML =
-          '<span>OUCH!</span><span>SKULL HIT · SCORE ' +
-          cScore +
-          '</span><button type="button">TRY AGAIN</button>';
-        o.querySelector("button").addEventListener("click", catchReset);
-        catchVp.appendChild(o);
-      }
-
-      function catchTick(ts) {
-        requestAnimationFrame(catchTick);
-        const dt = cLast ? Math.min(0.05, (ts - cLast) / 1000) : 0;
-        cLast = ts;
-        if (cW < 8 || cH < 8 || !cRunning) return;
-
-        const bw = Math.min(96, cW * 0.32);
-        const bh = 14;
-        const basketCy = cH - 26 + bh / 2;
-
-        if (dt > 0) {
-          cSpawn += dt;
-          if (cSpawn > 0.55 - Math.min(0.25, cScore / 4000)) {
-            cSpawn = 0;
-            const bad = Math.random() < 0.22;
-            const el = document.createElement("div");
-            el.className = "drop " + (bad ? "bad" : "good");
-            catchEntities.appendChild(el);
-            cItems.push({
-              x: 24 + Math.random() * (cW - 48),
-              y: -16,
-              vy: 90 + Math.random() * 110 + Math.min(80, cScore / 25),
-              bad,
-              s: bad ? 14 : 11,
-              el,
-            });
-          }
-
-          const bxStep = clamp(cBasket, bw / 2 + 6, cW - bw / 2 - 6);
-
-          for (const it of cItems) {
-            it.y += it.vy * dt;
-          }
-
-          for (let i = cItems.length - 1; i >= 0; i--) {
-            const it = cItems[i];
-            if (it.y > cH + 20) {
-              if (!it.bad) {
-                cCombo = 0;
-              }
-              it.el.remove();
-              cItems.splice(i, 1);
-              continue;
-            }
-            if (
-              it.y > cH - 36 &&
-              Math.abs(it.x - bxStep) < bw / 2 + it.s
-            ) {
-              if (it.bad) {
-                catchOver();
-                break;
-              }
-              cCombo += 1;
-              cScore += 15 + Math.min(50, cCombo * 3);
-              catchScoreEl.textContent = "SCORE " + cScore;
-              it.el.remove();
-              cItems.splice(i, 1);
-            }
-          }
-        }
-
-        const bx = clamp(cBasket, bw / 2 + 6, cW - bw / 2 - 6);
-        for (const it of cItems) {
-          const base = it.bad ? 14 : 11;
-          const sc = it.s / base;
-          it.el.style.transform =
-            "translate(" +
-            it.x +
-            "px, " +
-            it.y +
-            "px) translate(-50%, -50%) scale(" +
-            sc +
-            ")";
-        }
-
-        catchBasket.style.width = bw + "px";
-        catchBasket.style.transform =
-          "translate(" + bx + "px, " + basketCy + "px) translate(-50%, -50%)";
-      }
-
-      function catchResize() {
-        const m = measureVp(catchVp);
-        cW = m.w;
-        cH = m.h;
-        cBasket = clamp(cBasket, 40, Math.max(40, cW - 40));
-      }
-
-      attachPointer(catchVp, (e) => {
-        e.preventDefault();
-        const p = pointerInVp(catchVp, e.clientX, e.clientY);
-        cBasket = clamp(p.x, 0, cW);
-      });
-
-      window.addEventListener("resize", catchResize);
-      catchResize();
-      catchReset();
-      requestAnimationFrame(catchTick);
-
-      /* ——— Game 3: Orb Pop ——— */
-      const popVp = document.getElementById("vp-pop");
-      const popEntities = document.getElementById("pop-entities");
-      const popScoreEl = document.getElementById("score-pop");
-
-      let pW = 0;
-      let pH = 0;
-      let pOrbs = [];
-      let pScore = 0;
-      let pSpawn = 0;
-      let pRunning = true;
-      let pLast = 0;
-
-      function popReset() {
-        pScore = 0;
-        pOrbs = [];
-        pSpawn = 0;
-        pRunning = true;
-        popEntities.textContent = "";
-        popScoreEl.textContent = "SCORE 0";
-        popVp.querySelector(".overlay")?.remove();
-      }
-
-      function popTick(ts) {
-        requestAnimationFrame(popTick);
-        const dt = pLast ? Math.min(0.05, (ts - pLast) / 1000) : 0;
-        pLast = ts;
-        if (pW < 8 || pH < 8 || !pRunning) return;
-
-        if (dt > 0) {
-          pSpawn += dt;
-          const rate = Math.max(0.35, 0.95 - pScore / 2500);
-          if (pSpawn > rate) {
-            pSpawn = 0;
-            const r = 18 + Math.random() * 16;
-            const hue = Math.random() > 0.5 ? 110 : 280;
-            const el = document.createElement("div");
-            el.className = "orb";
-            popEntities.appendChild(el);
-            pOrbs.push({
-              x: r + Math.random() * (pW - 2 * r),
-              y: r + Math.random() * (pH - 2 * r - 40),
-              r,
-              t: 0,
-              life: 1.1 + Math.random() * 0.5,
-              hue,
-              el,
-            });
-          }
-
-          for (let i = pOrbs.length - 1; i >= 0; i--) {
-            const o = pOrbs[i];
-            o.t += dt;
-            if (o.t >= o.life) {
-              o.el.remove();
-              pOrbs.splice(i, 1);
-            }
-          }
-        }
-
-        for (const o of pOrbs) {
-          const k = 1 - o.t / o.life;
-          const rr = o.r * (0.35 + 0.65 * k);
-          const d = rr * 2;
-          const glow = 16 * k;
-          o.el.style.width = d + "px";
-          o.el.style.height = d + "px";
-          o.el.style.transform =
-            "translate(" + o.x + "px, " + o.y + "px) translate(-50%, -50%)";
-          o.el.style.opacity = String(0.3 + 0.55 * k);
-          o.el.style.background =
-            "hsla(" + o.hue + ",90%,55%," + (0.28 + 0.45 * k) + ")";
-          o.el.style.borderColor = "rgba(255,255,255," + (0.15 + 0.35 * k) + ")";
-          o.el.style.boxShadow =
-            "0 0 " + glow + "px hsl(" + o.hue + ",90%,55%)";
-        }
-      }
-
-      function popHit(clientX, clientY) {
-        if (!pRunning) return;
-        const p = pointerInVp(popVp, clientX, clientY);
-        for (let i = pOrbs.length - 1; i >= 0; i--) {
-          const o = pOrbs[i];
-          const k = 1 - o.t / o.life;
-          const rr = o.r * (0.35 + 0.65 * k);
-          const dx = p.x - o.x;
-          const dy = p.y - o.y;
-          if (dx * dx + dy * dy <= rr * rr) {
-            const bonus = Math.ceil(10 + 40 * k);
-            pScore += bonus;
-            popScoreEl.textContent = "SCORE " + pScore;
-            o.el.remove();
-            pOrbs.splice(i, 1);
-            return;
-          }
-        }
-      }
-
-      function popResize() {
-        const m = measureVp(popVp);
-        pW = m.w;
-        pH = m.h;
-      }
-
-      popVp.addEventListener(
-        "pointerdown",
-        (e) => {
-          e.preventDefault();
-          popHit(e.clientX, e.clientY);
-        },
-        { passive: false }
-      );
-
-      window.addEventListener("resize", popResize);
-      popResize();
-      popReset();
-      requestAnimationFrame(popTick);
-    })();
-  </script>
 </body>
 </html>
