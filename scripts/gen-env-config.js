@@ -7,35 +7,46 @@ const root = path.join(__dirname, "..");
 const envPath = path.join(root, ".env");
 const outPath = path.join(root, "js", "env-config.local.js");
 
-if (!fs.existsSync(envPath)) {
-  console.error(
-    "retro-arcade: Missing .env — copy .env.example to .env and set NEXUS_PUBLISHABLE_KEY."
-  );
-  process.exit(1);
-}
-
-const raw = fs.readFileSync(envPath, "utf8");
-const vars = {};
-for (const line of raw.split(/\r?\n/)) {
-  const t = line.trim();
-  if (!t || t.startsWith("#")) continue;
-  const eq = t.indexOf("=");
-  if (eq === -1) continue;
-  const k = t.slice(0, eq).trim();
-  let v = t.slice(eq + 1).trim();
-  if (
-    (v.startsWith('"') && v.endsWith('"')) ||
-    (v.startsWith("'") && v.endsWith("'"))
-  ) {
-    v = v.slice(1, -1);
+function parseDotEnv(content) {
+  const vars = {};
+  for (const line of content.split(/\r?\n/)) {
+    const t = line.trim();
+    if (!t || t.startsWith("#")) continue;
+    const eq = t.indexOf("=");
+    if (eq === -1) continue;
+    const k = t.slice(0, eq).trim();
+    let v = t.slice(eq + 1).trim();
+    if (
+      (v.startsWith('"') && v.endsWith('"')) ||
+      (v.startsWith("'") && v.endsWith("'"))
+    ) {
+      v = v.slice(1, -1);
+    }
+    vars[k] = v;
   }
-  vars[k] = v;
+  return vars;
 }
 
-const key = vars.NEXUS_PUBLISHABLE_KEY;
+function loadDotEnvFile(filePath) {
+  if (!fs.existsSync(filePath)) return {};
+  try {
+    return parseDotEnv(fs.readFileSync(filePath, "utf8"));
+  } catch {
+    return {};
+  }
+}
+
+/** Prefer CI/Vercel env, then local .env (same variable name). */
+const fileVars = loadDotEnvFile(envPath);
+const key =
+  String(process.env.NEXUS_PUBLISHABLE_KEY || "").trim() ||
+  String(fileVars.NEXUS_PUBLISHABLE_KEY || "").trim();
+
 if (!key) {
   console.error(
-    "retro-arcade: NEXUS_PUBLISHABLE_KEY is missing or empty in .env"
+    "retro-arcade: NEXUS_PUBLISHABLE_KEY is missing.\n" +
+      "  • Vercel / CI: set NEXUS_PUBLISHABLE_KEY in the project Environment Variables.\n" +
+      "  • Local: copy .env.example to .env or export NEXUS_PUBLISHABLE_KEY in your shell."
   );
   process.exit(1);
 }

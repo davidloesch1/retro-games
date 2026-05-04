@@ -2,6 +2,7 @@
   "name": "retro-arcade",
   "private": true,
   "scripts": {
-    "env": "node scripts/gen-env-config.js"
+    "env": "node scripts/gen-env-config.js",
+    "build": "node scripts/gen-env-config.js"
   }
 }
